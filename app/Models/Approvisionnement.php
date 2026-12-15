@@ -9,7 +9,7 @@ class Approvisionnement extends Model
 {
     protected $fillable = [
         'reference',
-        'dateLivraison',
+        'date_livraison',
         'fournisseur_id'
     ];
 

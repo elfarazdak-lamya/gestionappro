@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -10,13 +11,14 @@ return new class extends Migration
     {
         Schema::create('approvisionnements', function (Blueprint $table) {
             $table->id();
-            $table->string('reference', 100);
+
+            $table->string('reference', 100)->unique();
+
             $table->date('date_livraison');
 
             $table->foreignId('fournisseur_id')
                   ->constrained('fournisseurs')
-                  ->cascadeOnUpdate()
-                  ->restrictOnDelete();
+                  ->cascadeOnDelete();
         });
     }
 

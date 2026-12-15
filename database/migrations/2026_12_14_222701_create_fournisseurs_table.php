@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -10,8 +11,8 @@ return new class extends Migration
     {
         Schema::create('fournisseurs', function (Blueprint $table) {
             $table->id();
-            $table->string('nom', 100)->unique();
-            $table->text('description');
+            $table->string('nom');
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

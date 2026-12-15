@@ -17,7 +17,7 @@ class ApprovisionnementController extends Controller
         return view('approvisionnements.index', compact('approvisionnements'));
     }
 
-    // Afficher le formulaire d'ajout
+    // Afficher formulaire d'ajout
     public function create()
     {
         $fournisseurs = Fournisseur::all();
@@ -38,7 +38,7 @@ class ApprovisionnementController extends Controller
 
         Approvisionnement::create([
             'reference' => $request->reference,
-            'dateLivraison' => $request->date_livraison,
+            'date_livraison' => $request->date_livraison,
             'fournisseur_id' => $request->fournisseur_id
         ]);
 
@@ -46,7 +46,7 @@ class ApprovisionnementController extends Controller
             ->with('success', 'Approvisionnement ajouté avec succès.');
     }
 
-    // Afficher le formulaire de modification
+    // Afficher formulaire de modification
     public function edit(Approvisionnement $approvisionnement)
     {
         $fournisseurs = Fournisseur::all();
@@ -76,7 +76,7 @@ class ApprovisionnementController extends Controller
 
         $approvisionnement->update([
             'reference' => $request->reference,
-            'dateLivraison' => $request->date_livraison,
+            'date_livraison' => $request->date_livraison,
             'fournisseur_id' => $request->fournisseur_id
         ]);
 

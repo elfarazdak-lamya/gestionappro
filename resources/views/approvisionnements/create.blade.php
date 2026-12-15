@@ -5,32 +5,35 @@
 
 @section('content')
 
-<div class="form-card">
+<div class="card">
 
     <h1>Ajouter un approvisionnement</h1>
 
-    <form action="{{ route('approvisionnements.store') }}" method="POST">
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+            <p class="error">{{ $error }}</p>
+        @endforeach
+    @endif
+
+    <form action="{{ route('approvisionnements.store') }}"
+          method="POST">
 
         @csrf
 
         <label>Référence</label>
 
-        <input
-            type="text"
-            name="reference"
-            value="{{ old('reference') }}"
-            placeholder="Entrer une référence unique"
-            required
-        >
+        <input type="text"
+               name="reference"
+               value="{{ old('reference') }}"
+               placeholder="Exemple : REF001"
+               required>
 
         <label>Date de livraison</label>
 
-        <input
-            type="date"
-            name="date_livraison"
-            value="{{ old('date_livraison') }}"
-            required
-        >
+        <input type="date"
+               name="date_livraison"
+               value="{{ old('date_livraison') }}"
+               required>
 
         <label>Fournisseur</label>
 
@@ -40,22 +43,23 @@
 
             @foreach($fournisseurs as $fournisseur)
 
-                <option
-                    value="{{ $fournisseur->id }}"
-                    {{ old('fournisseur_id') == $fournisseur->id ? 'selected' : '' }}
-                >
+                <option value="{{ $fournisseur->id }}"
+                    {{ old('fournisseur_id') == $fournisseur->id ? 'selected' : '' }}>
+
                     {{ $fournisseur->nom }}
+
                 </option>
 
             @endforeach
 
         </select>
 
-        <button type="submit" class="btn">
+        <button type="submit" class="btn btn-primary">
             Enregistrer
         </button>
 
-        <a href="{{ route('approvisionnements.index') }}" class="btn-back">
+        <a href="{{ route('approvisionnements.index') }}"
+           class="btn btn-back">
             Retour
         </a>
 

@@ -12,7 +12,6 @@ class Fournisseur extends Model
         'description'
     ];
 
-    // Un fournisseur possède plusieurs approvisionnements
     public function approvisionnements(): HasMany
     {
         return $this->hasMany(Approvisionnement::class);

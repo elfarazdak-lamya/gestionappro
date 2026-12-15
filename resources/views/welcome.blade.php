@@ -5,22 +5,24 @@
 
 @section('content')
 
-<div class="hero">
+<div class="card" style="text-align:center; padding:60px 25px;">
+
     <h1>Bienvenue dans notre application</h1>
 
-    <p>
-        Système de gestion des fournisseurs et des approvisionnements.
+    <p style="margin-bottom:30px;">
+        Gestion des fournisseurs et des approvisionnements.
     </p>
 
-    <div class="home-buttons">
-        <a href="{{ route('fournisseurs.index') }}" class="btn">
-            Gestion des fournisseurs
-        </a>
+    <a href="{{ route('fournisseurs.index') }}"
+       class="btn btn-primary">
+        Gestion des fournisseurs
+    </a>
 
-        <a href="{{ route('approvisionnements.index') }}" class="btn btn-green">
-            Gestion des approvisionnements
-        </a>
-    </div>
+    <a href="{{ route('approvisionnements.index') }}"
+       class="btn btn-edit">
+        Gestion des approvisionnements
+    </a>
+
 </div>
 
 @endsection

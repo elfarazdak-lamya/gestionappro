@@ -1,15 +1,21 @@
 
 @extends('layouts.app')
 
-@section('title', 'Modifier approvisionnement')
+@section('title', 'Modifier un approvisionnement')
 
 @section('content')
 
-<div class="form-card">
+<div class="card">
 
     <h1>Modifier un approvisionnement</h1>
 
-    <form action="{{ route('approvisionnements.update', $approvisionnement->id) }}"
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+            <p class="error">{{ $error }}</p>
+        @endforeach
+    @endif
+
+    <form action="{{ route('approvisionnements.update', $approvisionnement) }}"
           method="POST">
 
         @csrf
@@ -17,47 +23,41 @@
 
         <label>Référence</label>
 
-        <input
-            type="text"
-            name="reference"
-            value="{{ old('reference', $approvisionnement->reference) }}"
-            placeholder="Entrer une référence unique"
-            required
-        >
+        <input type="text"
+               name="reference"
+               value="{{ old('reference', $approvisionnement->reference) }}"
+               required>
 
         <label>Date de livraison</label>
 
-        <input
-            type="date"
-            name="date_livraison"
-            value="{{ old('date_livraison', $approvisionnement->dateLivraison) }}"
-            required
-        >
+        <input type="date"
+               name="date_livraison"
+               value="{{ old('date_livraison', $approvisionnement->date_livraison) }}"
+               required>
 
         <label>Fournisseur</label>
 
         <select name="fournisseur_id" required>
 
-            <option value="">Choisir un fournisseur</option>
-
             @foreach($fournisseurs as $fournisseur)
 
-                <option
-                    value="{{ $fournisseur->id }}"
-                    {{ old('fournisseur_id', $approvisionnement->fournisseur_id) == $fournisseur->id ? 'selected' : '' }}
-                >
+                <option value="{{ $fournisseur->id }}"
+                    {{ old('fournisseur_id', $approvisionnement->fournisseur_id) == $fournisseur->id ? 'selected' : '' }}>
+
                     {{ $fournisseur->nom }}
+
                 </option>
 
             @endforeach
 
         </select>
 
-        <button type="submit" class="btn">
+        <button type="submit" class="btn btn-primary">
             Enregistrer les modifications
         </button>
 
-        <a href="{{ route('approvisionnements.index') }}" class="btn-back">
+        <a href="{{ route('approvisionnements.index') }}"
+           class="btn btn-back">
             Retour
         </a>
 
